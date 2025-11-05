@@ -10,9 +10,9 @@ include 'validate.php';
         <?php
         $Id = (int) $_GET['id'];
         if (isset($_POST['id'])) {
-            $validation = validate_sales($_POST['id'], $_POST['name'], $_POST['weight'], $_POST['supplier'], $_POST['cost'], $_POST['status'], $_POST['remarks'], $conn);
+            $validation = validate_sales($_POST['id'], $_POST['name'], $_POST['weight'], $_POST['supplier'], $_POST['cost'], $_POST['date'], $_POST['status'], $_POST['remarks'], $conn);
             if ($validation['valid'] == TRUE) {
-                $sql = "UPDATE sales SET id = '{$_POST['id']}', name = '{$_POST['name']}', weight = '{$_POST['weight']}', supplier = '{$_POST['supplier']}', cost = '{$_POST['cost']}', status = '{$_POST['status']}', remarks = '{$_POST['remarks']}' WHERE id = '$Id'";
+                $sql = "UPDATE sales SET id = '{$_POST['id']}', name = '{$_POST['name']}', weight = '{$_POST['weight']}', supplier = '{$_POST['supplier']}', cost = '{$_POST['cost']}', status = '{$_POST['status']}', remarks = '{$_POST['remarks']}', date = '{$_POST['date']}' WHERE id = '$Id'";
                 $rslt = mysqli_query($conn, $sql) or die(mysqli_error($conn));
                 $Id = $_POST['id'];
                 echo (mysqli_affected_rows($conn)) ? "Sales record saved successfully.<br />" : "Nothing changed.<br />";
@@ -56,6 +56,12 @@ include 'validate.php';
                 </div>
             </div>
             <div class="control-group">
+                <label class="control-label" for="f_date"> Date</label>
+                <div class="controls">
+                    <input class="input-xlarge" type="date" placeholder="Date" name='date' value='<?php echo stripslashes($row['date']) ?>' />
+                </div>
+            </div>
+            <div class="control-group">
                 <label class="control-label" for="f_payment"> Status</label>
                 <div class="controls">
                     <input class="input-xlarge" type="text" placeholder="Status" name='status' value='<?php echo stripslashes($row['status']) ?>' />
@@ -67,6 +73,7 @@ include 'validate.php';
                     <input class="input-xlarge" type="text" placeholder="Remarks" name='remarks' value='<?php echo stripslashes($row['remarks']) ?>' />
                 </div>
             </div>
+
             <div class="control-group">
                 <div class="controls">
                     <input type='submit' value='Save' class="btn btn-success btn-large " />

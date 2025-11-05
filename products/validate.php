@@ -1,11 +1,11 @@
 <?php
 
 
-function validate_products($product_id, $name, $manufacture, $rate, $weight, $cost, $conn)
+function validate_products($product_id, $name, $manufacture_date,$expiry_date, $rate, $weight, $conn)
 {
     $errors = array('valid' => true, 'nulls' => '', 'id' => '', 'no' => '');
     $has_errors = FALSE;
-    if ($product_id == '' || $name == '' || $manufacture == '' || $rate == '' || $weight == '' || $cost == '') {
+    if ($product_id == '' || $name == '' || $manufacture_date == '' || $expiry_date =='' || $rate == '' || $weight == '') {
         $errors['nulls'] = '<span class="error badge badge-warning"> All fields with * are requied</span>';
         $has_errors = TRUE;
     }

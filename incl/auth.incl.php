@@ -14,7 +14,6 @@
         }
     }
 
-    //print_header('Login');
 
     if (isset($_GET['action']) && $_GET['action'] == 'logout') {
         unset($_SESSION['user_logged_in']);

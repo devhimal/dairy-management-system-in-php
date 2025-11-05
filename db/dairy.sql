@@ -1,152 +1,148 @@
 
-
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
+START TRANSACTION;
 SET time_zone = "+00:00";
 
--- Create the 'sales' table
-CREATE TABLE sales (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    name VARCHAR(255) NOT NULL,
-    weight DECIMAL(10, 2) NOT NULL,
-    supplier VARCHAR(255) NOT NULL,
-    cost DECIMAL(10, 2) NOT NULL,
-    status VARCHAR(50) NOT NULL,
-    remarks TEXT
-);
-
--- Insert 5 sample records into the 'sales' table
-INSERT INTO sales (name, weight, supplier, cost, status, remarks) VALUES
-('Product A', 10.50, 'Supplier X', 100.00, 'Available', 'First batch of Product A'),
-('Product B', 5.25, 'Supplier Y', 50.00, 'Available', 'First batch of Product B'),
-('Product C', 20.00, 'Supplier Z', 200.00, 'Out of Stock', 'First batch of Product C'),
-('Product D', 15.75, 'Supplier X', 150.00, 'Available', 'First batch of Product D'),
-('Product E', 7.50, 'Supplier Y', 75.00, 'Out of Stock', 'First batch of Product E');
-
---
-
--- Create the 'users' table
-CREATE TABLE users (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    name VARCHAR(255) NOT NULL,
-    email VARCHAR(255) NOT NULL UNIQUE,
-    password VARCHAR(255) NOT NULL,
-    salary DECIMAL(10, 2) NOT NULL
-);
-
--- Insert 5 sample records into the 'users' table
-INSERT INTO users (name, email, password, salary) VALUES
-('himani', 'himani@gmail.com', '12345', 55000.00),
-('sajani', 'sajani@gmail.com', '12345', 60000.00),
-('Charlie Brown', 'charlie@example.com', 'password789', 52000.00),
-('Diana Prince', 'diana@example.com', 'password101', 58000.00),
-('Eve Adams', 'eve@example.com', 'password202', 62000.00);
-
-
--- Table structure for table `supliers`
---
-
-CREATE TABLE supplier (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    name VARCHAR(255) NOT NULL,
-    phone VARCHAR(20) NOT NULL,
-    product VARCHAR(255) DEFAULT NULL,
-    cost DECIMAL(10, 2) DEFAULT NULL,
-    payment DECIMAL(10, 2) DEFAULT NULL
-);
-
-
---
--- Dumping data for table `supliers`
---
-
-INSERT INTO supplier (name, phone, product, cost, payment) VALUES
-('Supplier A', '1234567890', 'Product A', 500.00, 200.00),
-('Supplier B', '9876543210', 'Product B', 700.00, 300.00),
-('Supplier C', '5554443333', 'Product C', 900.00, 400.00),
-('Supplier D', '2223334444', 'Product D', 600.00, 250.00),
-('Supplier E', '9998887777', 'Product E', 800.00, 350.00),
-('Supplier F', '6667778888', 'Product F', 1000.00, 450.00),
-('Supplier G', '3332221111', 'Product G', 1200.00, 500.00),
-('Supplier H', '7778889999', 'Product H', 1500.00, 600.00),
-('Supplier I', '4445556666', 'Product I', 1100.00, 480.00),
-('Supplier J', '8889990000', 'Product J', 1300.00, 550.00),
-('Supplier K', '1112223333', 'Product K', 1400.00, 600.00),
-('Supplier L', '2221114444', 'Product L', 1600.00, 700.00),
-('Supplier M', '5551117777', 'Product M', 1800.00, 800.00),
-('Supplier N', '7771115555', 'Product N', 1700.00, 750.00);
-
-
--- --------------------------------------------------------
-
-
---
--- Table structure for table `payment`
---
--- Create the 'payment' table
 CREATE TABLE payment (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    supplier VARCHAR(255) NOT NULL,
-    amount DECIMAL(10, 2) NOT NULL,
-    date DATE NOT NULL,
-    `check` VARCHAR(100),
-    remarks TEXT
-);
+  payment_id int(11) NOT NULL,
+  product_id int(11) NOT NULL,
+  supplier_id int(11) NOT NULL,
+  supplier varchar(255) NOT NULL,
+  amount decimal(11,2) NOT NULL,
+  date date NOT NULL,
+  check_by varchar(100) DEFAULT NULL,
+  remarks varchar(100) DEFAULT NULL,
+  bill int(11) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
-
-INSERT INTO payment (supplier, amount, date, `check`, remarks) VALUES
-('Supplier X', 1000.00, '2024-07-01', 'himani', 'First payment for supplies'),
-('Supplier Y', 1500.00, '2024-07-02', 'sajani', 'Partial payment for order'),
-('Supplier Z', 2000.00, '2024-07-03', 'himani', 'Full payment received'),
-('Supplier X', 1200.00, '2024-07-04', 'himani', 'Second installment'),
-('Supplier Y', 1800.00, '2024-07-05', 'sajani', 'Final payment'),
-('Supplier Z', 2500.00, '2024-07-06', 'sajani', 'Advance payment'),
-('Supplier X', 1100.00, '2024-07-07', 'sajani', 'Payment for additional order'),
-('Supplier Y', 1600.00, '2024-07-08', 'himani', 'Payment for overdue balance'),
-('Supplier Z', 2200.00, '2024-07-09', 'sajani', 'Payment for new contract'),
-('Supplier X', 1300.00, '2024-07-10', 'himani', 'Partial payment for supplies');
-
+INSERT INTO payment (payment_id, product_id, supplier_id, supplier, amount, date, check_by, remarks, bill) VALUES
+(1, 1, 1, 'sushma', 1000, '2024-07-01', 'himani', 'abas', 0),
+(2, 2, 2, 'subina', 1500, '2024-07-01', 'himani', 'aksa', 0),
+(3, 3, 3, 'kiran', 2000, '2024-07-01', 'himani', 'owwkw', 0),
+(4, 4, 1, 'ashma', 1200, '2024-07-01', 'sajani', 'kss', 0),
+(5, 5, 2, 'subina', 1800, '2024-07-01', 'sajani', 'ssss', 0);
 
 CREATE TABLE products (
-  product_id varchar(50) NOT NULL,
-  name text NOT NULL,
-  manufacture_date DATE NOT NULL,
-  expiry_date DATE NOT NULL,
-  rate varchar(50) DEFAULT NULL,
-  weight varchar(50) DEFAULT NULL,
-  cost varchar(50) DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+  product_id int(11) NOT NULL,
+  name varchar(255) NOT NULL,
+  manufacture_date date NOT NULL,
+  expiry_date date NOT NULL,
+  rate decimal(11,2) DEFAULT NULL,
+  weight decimal(11,2) DEFAULT NULL,
+  cost decimal(20,2) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
-INSERT INTO `products` (`product_id`, `name`, `manufacture_date`, `expiry_date`, `rate`, `weight`, `cost`) VALUES
-('1', 'product 1', '2022-01-01', '2023-01-01', '233', '600', '9000.00'),
-('2', 'product 2', '2022-02-01', '2023-02-01', '293', '700', '8000.00'),
-('3', 'product 3', '2022-03-01', '2023-03-01', '223', '800', '2000.00'),
-('4', 'product 4', '2022-04-01', '2023-04-01', '253', '900', '4000.00'),
-('5', 'product 5', '2022-05-01', '2023-05-01', '263', '1000', '5000.00'),
-('6', 'product 6', '2022-06-01', '2023-06-01', '273', '1100', '6000.00'),
-('7', 'product 7', '2022-07-01', '2023-07-01', '283', '1200', '7000.00'),
-('8', 'product 8', '2022-08-01', '2023-08-01', '293', '1300', '8000.00'),
-('9', 'product 9', '2022-09-01', '2023-09-01', '303', '1400', '9000.00');
+INSERT INTO products (product_id, name, manufacture_date, expiry_date, rate, weight, cost) VALUES
+(1, 'milk', '2022-01-01', '2023-01-03', 2000, 60, 900),
+(2, 'butter', '2022-02-01', '2023-02-03', 293, 70, 8000),
+(3, 'cheese', '2022-03-01', '2023-03-05', 223, 80, 2000),
+(4, 'ghee', '2022-04-01', '2023-04-05', 253, 90, 400),
+(5, 'yogurt', '2022-05-01', '2023-05-02', 264, 100, 5000);
 
+CREATE TABLE sales (
+  id int(11) NOT NULL,
+  product_id int(11) NOT NULL,
+  name varchar(255) NOT NULL,
+  weight decimal(11,2) NOT NULL,
+  supplier varchar(255) NOT NULL,
+  cost decimal(11,2) NOT NULL,
+  date date NOT NULL,
+  status varchar(50) NOT NULL,
+  remarks text DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
+INSERT INTO sales (id, product_id, name, weight, supplier, cost, date, status, remarks) VALUES
+(1, 1, 'milk', 10.50, 'sushma', 10, '2024-07-01', 'Available', 'First batch of Product 1'),
+(2, 2, 'butter', 5.25, 'subina', 500, '2024-07-02', 'Available', 'First batch of Product 2'),
+(3, 3, 'cheese', 20.00, 'kiran', 200, '2024-07-03', 'Out of Stock', 'First batch of Product 3'),
+(4, 4, 'ghee', 15.75, 'ashma', 150, '2024-07-04', 'Available', 'First batch of Product 4'),
+(5, 5, 'yogurt', 7.50, 'subina', 75, '2024-07-05', 'Out of Stock', 'First batch of Product 5');
 
+CREATE TABLE supplier (
+  supplier_id int(11) NOT NULL,
+  product_id int(11) NOT NULL,
+  supplier_name varchar(255) NOT NULL,
+  phone varchar(20) NOT NULL,
+  product varchar(255) DEFAULT NULL,
+  cost decimal(11,2) DEFAULT NULL,
+  supply_date date NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
--- --------------------------------------------------------
+INSERT INTO supplier (supplier_id, product_id, supplier_name, phone, product, cost, supply_date) VALUES
+(1, 1, 'sushma', '1234567890', 'milk', 500, '0000-00-00'),
+(2, 2, 'subina', '9876543210', 'butter', 700, '0000-00-00'),
+(3, 3, 'kiran', '5554443333', 'cheese', 900, '0000-00-00'),
+(4, 4, 'ashma', '2223334444', 'ghee', 600, '0000-00-00'),
+(5, 5, 'subina', '9818707364', 'yogurt', 800, '2024-07-17');
 
---
--- Table structure for table `settings_rates`
---
+CREATE TABLE users (
+  id int(11) NOT NULL,
+  name varchar(255) NOT NULL,
+  email varchar(255) NOT NULL,
+  password varchar(255) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
-CREATE TABLE `settings_rates` (
-  `id` int(11) NOT NULL,
-  `from` date NOT NULL,
-  `to` date NOT NULL,
-  `rate` float NOT NULL COMMENT 'sh per kg'
-) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+INSERT INTO users (id, name, email, password) VALUES
+(1, 'himani', 'himani@gmail.com', '12345'),
+(2, 'sajani', 'sajani@gmail.com', '12345');
 
---
--- Dumping data for table `settings_rates`
---
+CREATE TABLE employee (
+  e_id INT AUTO_INCREMENT PRIMARY KEY,
+  e_name VARCHAR(100) NOT NULL,
+  email VARCHAR(100) NOT NULL UNIQUE,
+  salary DECIMAL(10, 2) NOT NULL
+);
 
-INSERT INTO `settings_rates` (`id`, `from`, `to`, `rate`) VALUES
-(4, '2019-01-01', '2019-01-31', 20),
-(5, '2019-03-01', '2019-03-31', 24);
+INSERT INTO employee (e_name, email, salary) VALUES
+('Alice Johnson', 'alice.johnson@example.com', 60000),
+('Bob Smith', 'bob.smith@example.com', 55000),
+('Charlie Brown', 'charlie.brown@example.com', 5000),
+('David Wilson', 'david.wilson@example.com', 6200),
+('Jane Black', 'jane.black@example.com', 5900);
+
+ALTER TABLE payment
+  ADD PRIMARY KEY (payment_id),
+  ADD KEY product_id (product_id),
+  ADD KEY supplier_id (supplier_id);
+
+ALTER TABLE products
+  ADD PRIMARY KEY (product_id);
+
+ALTER TABLE sales
+  ADD PRIMARY KEY (id),
+  ADD KEY product_id (product_id);
+
+ALTER TABLE supplier
+  ADD PRIMARY KEY (supplier_id),
+  ADD KEY product_id (product_id);
+
+ALTER TABLE users
+  ADD PRIMARY KEY (id),
+  ADD UNIQUE KEY email (email);
+
+ALTER TABLE payment
+  MODIFY payment_id int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
+
+ALTER TABLE products
+  MODIFY product_id int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
+
+ALTER TABLE sales
+  MODIFY id int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+
+ALTER TABLE supplier
+  MODIFY supplier_id int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=12;
+
+ALTER TABLE users
+  MODIFY id int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+
+ALTER TABLE payment
+  ADD CONSTRAINT payment_ibfk_1 FOREIGN KEY (product_id) REFERENCES products (product_id) ON DELETE CASCADE,
+  ADD CONSTRAINT payment_ibfk_2 FOREIGN KEY (supplier_id) REFERENCES supplier (supplier_id);
+
+ALTER TABLE sales
+  ADD CONSTRAINT sales_ibfk_1 FOREIGN KEY (product_id) REFERENCES products (product_id) ON DELETE CASCADE;
+
+ALTER TABLE supplier
+  ADD CONSTRAINT supplier_ibfk_1 FOREIGN KEY (product_id) REFERENCES products (product_id) ON DELETE CASCADE;
+
+COMMIT;

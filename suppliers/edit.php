@@ -1,69 +1,100 @@
 <?php
 include '../incl/header.incl.php';
 include '../incl/conn.incl.php';
-include 'validate.php';
+include 'validate.php'; // Assuming this file contains validation functions
 
 ?>
 <div class="page_container">
     <div class="container" style="width: 90%; margin: auto;">
-        <h1>Edit Suppliers</h1>
+        <h1>Edit Supplier</h1>
         <?php
-        $Id = (int) $_GET['id'];
-        if (isset($_POST['id'])) {
-            $validation = validate_suppliers($_POST['id'], $_POST['name'], $_POST['phone'], $_POST['product'], $_POST['cost'], $_POST['payment'], $conn);
-            if ($validation['valid'] == TRUE) {
-                $sql = "UPDATE supplier SET id = '{$_POST['id']}', name = '{$_POST['name']}', phone = '{$_POST['phone']}', product = '{$_POST['product']}', cost = '{$_POST['cost']}', payment = '{$_POST['payment']}' WHERE id = '$Id'";
-                $rslt = mysqli_query($conn, $sql) or die(mysqli_error($conn));
-                $Id = $_POST['id'];
-                echo (mysqli_affected_rows($conn)) ? "Supplier saved successfully.<br />" : "Nothing changed.<br />";
+        $Id = (int)$_GET['id'];
+
+        if (isset($_POST['submit'])) {
+            // Validation
+            $validation = validate_suppliers($_POST['supplier_id'], $_POST['product_id'], $_POST['product'], $_POST['supplier_name'], $_POST['phone'], $_POST['cost'], $_POST['supply_date'], $conn);
+            if ($validation['valid']) {
+                // Use prepared statement to prevent SQL injection
+                $sql = "UPDATE supplier SET supplier_id=?, product_id=?, product=?, supplier_name=?, phone=?, cost=?, supply_date=? WHERE supplier_id=?";
+                $stmt = mysqli_prepare($conn, $sql);
+                mysqli_stmt_bind_param($stmt, 'iisssssi', $_POST['supplier_id'], $_POST['product_id'], $_POST['product'], $_POST['supplier_name'], $_POST['phone'], $_POST['cost'], $_POST['supply_date'], $Id);
+                mysqli_stmt_execute($stmt);
+
+                if (mysqli_stmt_affected_rows($stmt) > 0) {
+                    echo "Supplier updated successfully.<br />";
+                } else {
+                    echo "Nothing changed.<br />";
+                }
             } else {
-                echo $validation['nulls'];
+                echo $validation['nulls'] . $validation['id'] . $validation['no'];
             }
         }
-        $supplier_to_edit = mysqli_query($conn, "SELECT * FROM supplier WHERE id =" . stripslashes($Id));
-        $row = mysqli_fetch_array($supplier_to_edit);
+
+        // Fetch the supplier details for editing
+        $stmt = $conn->prepare("SELECT * FROM supplier WHERE supplier_id = ?");
+        $stmt->bind_param("i", $Id);
+        $stmt->execute();
+        $supplier_result = $stmt->get_result();
+        if (!$supplier_result) {
+            die("Unable to fetch record: " . mysqli_error($conn));
+        }
+        $row = $supplier_result->fetch_assoc();
+        $stmt->close();
         ?>
-        <a href='index.php' class='btn btn-primary' style="margin: 20px 0px;">Back trying to solve the probelm</a>
+        <a href='index.php' class='btn btn-primary' style="margin: 20px 0px;">Back To Listing</a>
         <form action='' method='POST' class="form-horizontal">
             <div class="control-group">
-                <label class="control-label" for="f_no"> Supplier Id</label>
+                <label class="control-label" for="supplier_id">Supplier ID:</label>
                 <div class="controls">
-                    <input class="input-xlarge" type="number" placeholder="CCF****" name='id' value='<?php echo stripslashes($row['id']) ?>' />
+                    <input class="input-xlarge" type="text" name='supplier_id'
+                        value="<?= htmlspecialchars($row['supplier_id']) ?>" />
                 </div>
             </div>
             <div class="control-group">
-                <label class="control-label" for="f_name"> Name:</label>
+                <label class="control-label" for="product_id">Product ID</label>
                 <div class="controls">
-                    <input class="input-xlarge" type="text" placeholder="Name.." name='name' value='<?php echo stripslashes($row['name']) ?>' />
+                    <input class="input-xlarge" type="text" name='product_id'
+                        value="<?= htmlspecialchars($row['product_id']) ?>" readonly />
                 </div>
             </div>
             <div class="control-group">
-                <label class="control-label" for="f_phone"> Phone</label>
+                <label class="control-label" for="product">Product Name</label>
                 <div class="controls">
-                    <input class="input-xlarge" type="text" placeholder="+254******.." name='phone' value='<?php echo stripslashes($row['phone']) ?>' />
+                    <input class="input-xlarge" type="text" name='product'
+                        value="<?= htmlspecialchars($row['product']) ?>" readonly />
                 </div>
             </div>
             <div class="control-group">
-                <label class="control-label" for="f_product"> Product</label>
+                <label class="control-label" for="supplier_name">Supplier Name</label>
                 <div class="controls">
-                    <input class="input-xlarge" type="text" placeholder="Product.." name='product' value='<?php echo stripslashes($row['product']) ?>' />
+                    <input class="input-xlarge" type="text" name='supplier_name'
+                        value="<?= htmlspecialchars($row['supplier_name']) ?>" />
                 </div>
             </div>
             <div class="control-group">
-                <label class="control-label" for="f_cost"> Cost</label>
+                <label class="control-label" for="phone">Phone</label>
                 <div class="controls">
-                    <input class="input-xlarge" type="number" placeholder="Cost.." name='cost' value='<?php echo stripslashes($row['cost']) ?>' />
+                    <input class="input-xlarge" type="text" name='phone'
+                        value="<?= htmlspecialchars($row['phone']) ?>" />
                 </div>
             </div>
             <div class="control-group">
-                <label class="control-label" for="f_payment"> Payment</label>
+                <label class="control-label" for="cost">Cost</label>
                 <div class="controls">
-                    <input class="input-xlarge" type="text" placeholder="Payment.." name='payment' value='<?php echo stripslashes($row['payment']) ?>' />
+                    <input class="input-xlarge" type="text" name='cost' value="<?= htmlspecialchars($row['cost']) ?>"
+                        readonly />
+                </div>
+            </div>
+            <div class="control-group">
+                <label class="control-label" for="supply_date">Supply Date</label>
+                <div class="controls">
+                    <input class="input-xlarge" type="date" name='supply_date'
+                        value="<?= htmlspecialchars($row['supply_date']) ?>" />
                 </div>
             </div>
             <div class="control-group">
                 <div class="controls">
-                    <input type='submit' value='Save' class="btn btn-success btn-large " />
+                    <input type='submit' name='submit' value='Save' class="btn btn-success btn-large" />
                     <input type='hidden' value='1' name='submitted' />
                 </div>
             </div>
@@ -71,6 +102,5 @@ include 'validate.php';
     </div>
 </div>
 <?php
-
 include '../incl/footer.incl.php';
 ?>

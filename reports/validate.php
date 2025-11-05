@@ -1,11 +1,11 @@
 <?php
-function validate_sales($id, $name, $weight, $supplier, $cost, $status, $remarks, $conn)
+function validate_sales($id, $name, $weight, $supplier, $cost, $date, $status, $remarks, $conn)
 {
     $errors = array('valid' => true, 'nulls' => '', 'id' => '',);
     $has_errors = false;
 
     // Check for empty fields
-    if ($id == '' || $name == '' || $weight == '' || $supplier == '' || $cost == '' || $status == '' || $remarks == '') {
+    if ($id == '' || $name == '' || $weight == '' || $supplier == '' || $cost == '' || $date == '' || $status == '' || $remarks == '') {
         $errors['nulls'] = '<span class="error badge badge-warning"> All fields with * are required</span>';
         $has_errors = true;
     }

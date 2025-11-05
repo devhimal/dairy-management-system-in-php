@@ -2,7 +2,6 @@
   margin: 0px !important;
   padding: 0px !important;
 }
-
 body {
   margin: 20px;
   font-family: Arial, sans-serif;
@@ -10,7 +9,6 @@ body {
   margin: 0px !important;
   position: relative !important;
 }
-
 #wrapper1 {
   display: flex;
   z-index: 50px;

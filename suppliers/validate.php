@@ -1,30 +1,35 @@
 <?php
-function validate_suppliers($id, $name, $phone, $product, $cost, $payment, $conn)
+function validate_suppliers($supplier_id, $product_id, $product, $supplier_name, $phone, $cost, $supply_date, $conn)
 {
     $errors = array('valid' => true, 'nulls' => '', 'id' => '', 'no' => '');
     $has_errors = false;
 
     // Check for empty fields
-    if ($id == '' || $name == '' || $phone == '' || $product == '' || $cost == '' || $payment == '') {
-        $errors['nulls'] = '<span class="error badge badge-warning"> All fields with * are required</span>';
+    if (
+        empty($supplier_id) || empty($product_id) || empty($product) || empty($supplier_name) || empty($phone) ||
+        empty($cost) || empty($supply_date)
+    ) {
+        $errors['nulls'] = '<span class="error badge badge-warning">All fields are required</span>';
         $has_errors = true;
     }
 
-    $idresult = mysqli_query($conn, "select * from supplier where id='$id'") or die("unable to fetch records" . mysqli_error($conn));
-    if (mysqli_num_rows($idresult) > 1) {
-        $errors['id'] = "<span class='error  badge badge-warning'>Supplier with id id:$id Has been registered already</span>";
-        $has_errors = TRUE;
-    } else {
-        $errors['id'] = '';
+    // Check if the supplier_id exists if this is an update (i.e., not a new record)
+    if (!empty($supplier_id)) {
+        $stmt = $conn->prepare("SELECT * FROM supplier WHERE supplier_id = ?");
+        $stmt->bind_param("s", $supplier_id);
+        $stmt->execute();
+        $supplier_result = $stmt->get_result();
+        if ($supplier_result->num_rows == 0) {
+            $errors['id'] = "<span class='error badge badge-warning'>Supplier with ID $supplier_id does not exist</span>";
+            $has_errors = true;
+        } else {
+            $errors['id'] = '';
+        }
+        $stmt->close();
     }
-
-    // Validate uniqueness of Phone Number
-    $idresult = mysqli_query($conn, "select * from supplier where id='$id'") or die("unable to fetch records" . mysqli_error($conn));
-    if (mysqli_num_rows($idresult) > 1) {
-        $errors['id'] = "<span class='error  badge badge-warning'>Supplier with id id:$id Has been registered already</span>";
-        $has_errors = TRUE;
-    } else {
-        $errors['id'] = '';
+    if (!preg_match('/^\d{3}-\d{3}-\d{4}$/', $phone)) {
+        $validation['valid'] = false;
+        $validation['phone'] = 'Invalid phone number format. Use 123-456-7890.';
     }
 
     $errors['valid'] = !$has_errors;

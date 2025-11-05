@@ -14,7 +14,7 @@ include 'validate.php';
         // Check if form is submitted
         if (isset($_POST['submitted'])) {
             // Validate form input
-            $validation = validate_sales($_POST['id'], $_POST['name'], $_POST['weight'], $_POST['supplier'], $_POST['cost'], $_POST['status'], $_POST['remarks'], $conn);
+            $validation = validate_sales($_POST['id'], $_POST['name'], $_POST['weight'], $_POST['supplier'], $_POST['cost'], $_POST['date'], $_POST['status'], $_POST['remarks'], $conn);
 
             if ($validation['valid']) {
                 // Sanitize input for SQL query (if needed)
@@ -23,12 +23,13 @@ include 'validate.php';
                 $weight = mysqli_real_escape_string($conn, $_POST['weight']);
                 $supplier = mysqli_real_escape_string($conn, $_POST['supplier']);
                 $cost = mysqli_real_escape_string($conn, $_POST['cost']);
+                $date = mysqli_real_escape_string($conn, $_POST['date']);
                 $status = mysqli_real_escape_string($conn, $_POST['status']);
                 $remarks = mysqli_real_escape_string($conn, $_POST['remarks']);
 
                 // Prepare SQL query to insert sales details
-                $sql = "INSERT INTO `sales` (`id`, `name`, `weight`, `supplier`, `cost`, `status`, `remarks`)
-                    VALUES ('$id', '$name', '$weight', '$supplier', '$cost', '$status', '$remarks')";
+                $sql = "INSERT INTO `sales` (`id`, `name`, `weight`, `supplier`, `cost`, `status`, `remarks`, `date`)
+                    VALUES ('$id', '$name', '$weight', '$supplier', '$cost', '$status', '$remarks', '$date')";
 
                 // Execute SQL query
                 if (mysqli_query($conn, $sql)) {
@@ -75,6 +76,13 @@ include 'validate.php';
                     <input class="input-xlarge" type="text" placeholder="Cost" name='cost' value='<?php echo isset($_POST['cost']) ? $_POST['cost'] : '' ?>' />
                 </div>
             </div>
+
+            <div class="control-group">
+                <label class="control-label" for="date"> Date:</label>
+                <div class="controls">
+                    <input class="input-xlarge" type="date" placeholder="Date" name='date' value='<?php echo isset($_POST['date']) ? $_POST['date'] : '' ?>' />
+                </div>
+            </div>
             <div class="control-group">
                 <label class="control-label" for="status"> Status:</label>
                 <div class="controls">
@@ -87,6 +95,7 @@ include 'validate.php';
                     <input class="input-xlarge" type="text" placeholder="Remarks" name='remarks' value='<?php echo isset($_POST['remarks']) ? $_POST['remarks'] : '' ?>' />
                 </div>
             </div>
+
             <div class="control-group">
                 <div class="controls">
                     <input type='hidden' value='1' name='submitted' />

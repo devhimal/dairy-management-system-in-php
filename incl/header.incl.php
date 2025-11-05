@@ -23,7 +23,7 @@ function Page_Url()
     <div id="top" class="page-header" style="border:none !important; padding:0px 20px">
 
         <!--top logo-->
-        <a href="<?php Page_Url(); ?>"><img src="<?php Page_Url() ?>img/logo1.png" / alt="logo" id="logo"></a>
+        <a href="<?php Page_Url();?>"><img src="<?php Page_Url() ?>img/logo1.png" / alt="logo" id="logo"></a>
 
         <div id="navigation1">
             <h1 id="title">Dairy Management System</h1>
@@ -31,7 +31,7 @@ function Page_Url()
         <div></div>
         <div style="padding: 14px 18px !important; border-radius:4px; background-color:#dc3545; ">
 
-            <a href="/Dairy/login/logout.php" style="color:white;font:bold; text-decoration:none;">Logout</a>
+            <a href="<?php Page_Url();?>login/logout.php" style="color:white;font:bold; text-decoration:none;">Logout</a>
 
         </div>
     </div>

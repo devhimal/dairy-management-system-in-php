@@ -1,11 +1,6 @@
 <?php
-// Include necessary files or initialize connections
 include '../incl/header.incl.php';
-include '../incl/conn.incl.php';  // Assuming this file contains your database connection code
-
-// SQL query to fetch data from the payment table
-$sql = "SELECT * FROM payment";
-$result = mysqli_query($conn, $sql);
+include '../incl/conn.incl.php';
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -13,62 +8,67 @@ $result = mysqli_query($conn, $sql);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Payment List</title>
+    <title>Payments</title>
     <link rel="stylesheet" href="../css/styles.css">
 </head>
 
 <body>
     <div class="page_container">
         <div class="container">
-            <h1 style="padding: 30px 0px !important;">Payment List</h1>
+            <h1>Payments</h1>
             <?php
-            // Check if there are any results
-            if (mysqli_num_rows($result) > 0) {
-                echo '<table class="table table-hover table-striped table-condensed table-bordered">';
-                echo '<thead>';
-                echo '<tr>';
-                echo '<th>#</th>';
-                echo '<th>Supplier</th>';
-                echo '<th>Amount</th>';
-                echo '<th>Date</th>';
-                echo '<th>Check</th>';
-                echo '<th>Remarks</th>';
-                echo '</tr>';
-                echo '</thead>';
-                echo '<tbody>';
-
-                // Output data of each row
-                $i = 0;
-                while ($row = mysqli_fetch_assoc($result)) {
-                    $i++;
-                    echo '<tr>';
-                    echo '<td>' . $i . '</td>';
-                    echo '<td>' . htmlspecialchars($row['supplier']) . '</td>';
-                    echo '<td>' . htmlspecialchars($row['amount']) . '</td>';
-                    echo '<td>' . htmlspecialchars($row['date']) . '</td>';
-                    echo '<td>' . htmlspecialchars($row['check']) . '</td>';
-                    echo '<td>' . htmlspecialchars($row['remarks']) . '</td>';
-                    echo '</tr>';
-                }
-                echo '</tbody>';
-                echo '</table>';
-            } else {
-                echo "<p>No results found.</p>";
+            // Handle deletion
+            if (isset($_GET['delete'], $_GET['id'])) {
+                $payment_id = (int) $_GET['id'];
+                $stmt = $conn->prepare("DELETE FROM `payments` WHERE `payment_id` = ?");
+                $stmt->bind_param("i", $payment_id);
+                $stmt->execute();
+                echo ($stmt->affected_rows) ? "You have successfully deleted the payment.<br /> " : "<br /> ";
+                $stmt->close();
             }
-
-            // Close connection
-            mysqli_close($conn);
             ?>
+
+            <table class="table table-hover table-striped table-condensed table-bordered">
+                <thead>
+                    <tr>
+                        <th>Payment ID</th>
+                        <th>Product ID</th>
+                        <th>Supplier ID</th>
+                        <th>Supplier</th>
+                        <th>Amount</th>
+                        <th>Date</th>
+                        <th>Check By</th>
+                        <th>Remarks</th>
+                        <th>Bill</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php
+                    $qry = mysqli_query($conn, "SELECT * FROM payment") or die("Unable to fetch records" . mysqli_error($conn));
+                    while ($row = mysqli_fetch_array($qry)) {
+                        foreach ($row as $key => $value) {
+                            $row[$key] = stripslashes($value);
+                        }
+                        echo '<tr>';
+                        echo '<td>' . $row['payment_id'] . '</td>';
+                        echo '<td>' . $row['product_id'] . '</td>';
+                        echo '<td>' . $row['supplier_id'] . '</td>';
+                        echo '<td>' . $row['supplier'] . '</td>';
+                        echo '<td>' . $row['amount'] . '</td>';
+                        echo '<td>' . $row['date'] . '</td>';
+                        echo '<td>' . $row['check_by'] . '</td>';
+                        echo '<td>' . $row['remarks'] . '</td>';
+                        echo '<td>' . $row['bill'] . '</td>';
+                        echo '</tr>';
+                    }
+                    ?>
+                </tbody>
+            </table>
         </div>
     </div>
-
-
-
-    <?php
-    // Include footer or other necessary files
-    include '../incl/footer.incl.php';
-    ?>
-
 </body>
 
 </html>
+<?php
+include '../incl/footer.incl.php';
+?>

@@ -10,7 +10,6 @@ include '../incl/conn.incl.php';
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Products</title>
     <link rel="stylesheet" href="../css/styles.css">
-
 </head>
 
 <body>
@@ -19,7 +18,6 @@ include '../incl/conn.incl.php';
             <h1>Products</h1>
             <?php
             if (isset($_GET['delete'], $_GET['id'])) {
-
                 $Id = (int) $_GET['id'];
                 mysqli_query($conn, "DELETE FROM `products` WHERE `product_id` = '" . stripslashes($Id) . "' ");
                 echo (mysqli_affected_rows($conn)) ? "You have successfully deleted the product.<br /> " : "<br /> ";
@@ -32,13 +30,12 @@ include '../incl/conn.incl.php';
                 <thead>
                     <tr>
                         <th>Product ID</th>
-                        <th>Name</th>
+                        <th>Product Name</th>
                         <th>Manufacture Date</th>
                         <th>Expiry Date</th>
                         <th>Rate per kg</th>
                         <th>Total Weights</th>
                         <th>Total Cost</th>
-
                         <th style="text-align: center; background-color: blue; color: white; font-weight: bold;">
                             Actions
                         </th>
@@ -60,13 +57,12 @@ include '../incl/conn.incl.php';
                         echo '<td>' . $row['rate'] . '</td>';
                         echo '<td>' . $row['weight'] . '</td>';
                         echo '<td>' . $total_cost . '</td>';
-
-                        if ($current_user['role'] != 'Clerk') {
-                            echo '<td style="text-align: center;">
-                                <a href="' . PAGE_URL . 'products/edit.php?edit=1&id=' . $row['product_id'] . '" class="btn btn-primary btn-mini"><i class="icon-edit icon-white"></i> Edit</a> | 
-                                <a href="' . PAGE_URL . 'products/?delete=1&id=' . $row['product_id'] . '" class="btn btn-danger btn-mini"><i class="icon-remove icon-white"></i> Delete</a>
-                            </td>';
-                        }
+                        echo '<td style="text-align: center;">
+                            <a href="' . PAGE_URL . 'Dairy/products/edit.php?edit=1&id=' . $row['product_id'] . '" class="btn btn-primary btn-mini"><i class="icon-edit icon-white"></i> Edit</a> | 
+                            <a href="' . PAGE_URL . 'Dairy/products/add_sale.php?product_id=' . $row['product_id'] . '" class="btn btn-success btn-mini"><i class="icon-shopping-cart icon-white"></i> Sale</a> |
+                            <a href="' . PAGE_URL . 'Dairy/products/add_supplier.php?product_id=' . $row['product_id'] . '" class="btn btn-success btn-mini"><i class="icon-shopping-cart icon-white"></i> Supplier</a> |
+                            <a href="' . PAGE_URL . 'Dairy/products/?delete=1&id=' . $row['product_id'] . '" class="btn btn-danger btn-mini"><i class="icon-remove icon-white"></i> Delete</a> 
+                        </td>';
                         echo '</tr>';
                     }
                     ?>

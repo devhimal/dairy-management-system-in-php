@@ -21,21 +21,22 @@
         $validation = validate_products(
             $_POST['product_id'],
             $_POST['name'],
-            $_POST['manufacture'],
+            $_POST['manufacture_date'],
+            $_POST['expiry_date'],
             $_POST['rate'],
             $_POST['weight'],
-            $_POST['cost'],
             $conn
         );
         if ($validation['valid'] == true) {
-            $sql = "INSERT INTO `products` ( `product_id`, `name`, `manufacture`, `rate`, `weight`, `cost` ) VALUES (
-            '{$_POST['product_id']}', 
-            '{$_POST['name']}', 
-            '{$_POST['manufacture']}', 
-            '{$_POST['rate']}', 
-            '{$_POST['weight']}', 
-            '{$_POST['cost']}'
-        )";
+            $sql = "INSERT INTO `products` ( `product_id`, `name`, `expiry_date`, `manufacture_date`, `rate`, `weight`) VALUES (
+                '{$_POST['product_id']}', 
+                '{$_POST['name']}', 
+                '{$_POST['expiry_date']}', 
+                '{$_POST['manufacture_date']}', 
+                '{$_POST['rate']}', 
+                '{$_POST['weight']}'
+            )";
+            
 
             mysqli_query($conn, $sql) or die(mysqli_error($conn));
             $message = "You successfully added the product.<br />";
@@ -69,11 +70,17 @@
                 <div class="control-group">
                     <label class="control-label" for="f_locallity">Manufacture of products:</label>
                     <div class="controls">
-                        <input class="input-xlarge" type="text" placeholder="xyz" name="manufacture" />
+                        <input class="input-xlarge" type="date" placeholder="xyz" name="manufacture_date" />
                     </div>
-                </div>
+</div>
+                    <div class="control-group">
+                    <label class="control-label" for="f_locallity">Expiry of products:</label>
+                    <div class="controls">
+                        <input class="input-xlarge" type="date" placeholder="xyz" name="expiry_date" />
+                    </div>
+</div>
                 <div class="control-group">
-                    <label class="control-label" for="f_ac">Products' rate:</label>
+                    <label class="control-label" for="f_ac">Products rate:</label>
                     <div class="controls">
                         <input class="input-xlarge" type="text" placeholder="NPR 100" name='rate' />
                     </div>
@@ -84,12 +91,7 @@
                         <input class="input-xlarge" type="text" placeholder="2kg" name='weight' />
                     </div>
                 </div>
-                <div class="control-group">
-                    <label class="control-label" for="f_phone">Cost of the product:</label>
-                    <div class="controls">
-                        <input class="input-xlarge" type="text" placeholder="NPR 2000" name='cost' />
-                    </div>
-                </div>
+                
                 <div class="control-group">
                     <div class="controls">
                         <input type='hidden' value='1' name='submitted' />
@@ -103,8 +105,6 @@
     <?php
     include '../incl/footer.incl.php';
     ?>
-
-    <script src="path_to_your_js_file.js"></script> <!-- Link to your JS file -->
 </body>
 
 </html>
